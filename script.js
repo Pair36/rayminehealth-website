@@ -1,4 +1,4 @@
-// ===== Mobile Navigation Toggle =====
+// ===== Mobile navigation =====
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
@@ -6,120 +6,141 @@ if (hamburger && navMenu) {
     hamburger.addEventListener('click', () => {
         navMenu.classList.toggle('active');
     });
-
-    // Close mobile menu when clicking on a link
     document.querySelectorAll('.nav-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-        });
+        link.addEventListener('click', () => navMenu.classList.remove('active'));
     });
 }
 
-// ===== Smooth Scrolling (used by buttons in hero) =====
+// ===== Smooth scrolling (hero buttons) =====
 function scrollToSection(sectionId) {
     const section = document.getElementById(sectionId);
-    if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (section) section.scrollIntoView({ behavior: 'smooth' });
 }
-window.scrollToSection = scrollToSection; // ensure global access for inline onclick
+window.scrollToSection = scrollToSection;
 
-// ===== Appointment Form Submission =====
-const appointmentForm = document.querySelector('.appointment-form');
+// ===== Footer year =====
+document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().getFullYear(); });
 
-if (appointmentForm) {
-    appointmentForm.addEventListener('submit', function (e) {
-        e.preventDefault();
+// ===== Booking form: sends the request to the Raymine EMR front desk =====
+const BOOKING_URL = 'https://emr.rayminehealth.com/api/public/bookings';
+const FRONT_DESK_WA = '2347075529758';
+const form = document.querySelector('.appointment-form');
 
-        // Get form data if you later want to send via API / backend
-        const formData = new FormData(this);
-        const data = Object.fromEntries(formData);
+function todayLocal() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 
-        // For now, just show a success message
-        alert(
-            'Appointment request submitted successfully! Our team will contact you within 24 hours to confirm your appointment.'
-        );
+function showStatus(html, kind) {
+    const box = form.querySelector('.form-status');
+    box.className = 'form-status ' + (kind || '');
+    box.innerHTML = html;
+}
 
-        // Reset form
-        this.reset();
+function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function whatsappLink(d) {
+    const dept = form.querySelector('select[name="department"]');
+    const deptText = dept && dept.selectedIndex > 0 ? dept.options[dept.selectedIndex].text : '';
+    const lines = [
+        'Hello Raymine Hospital, I would like to book an appointment.',
+        'Name: ' + d.full_name,
+        'Phone: ' + d.phone,
+        deptText ? 'For: ' + deptText : '',
+        d.preferred_date ? 'Day: ' + d.preferred_date + (d.preferred_time ? ' at ' + d.preferred_time : '') : '',
+        d.note ? 'Reason: ' + d.note : ''
+    ].filter(Boolean);
+    return 'https://wa.me/' + FRONT_DESK_WA + '?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+if (form) {
+    const dateInput = form.querySelector('input[name="preferred_date"]');
+    if (dateInput) dateInput.min = todayLocal();
+
+    form.querySelectorAll('input[required], select[required]').forEach(field => {
+        field.addEventListener('blur', function () {
+            this.classList.toggle('field-error', !this.value.trim());
+        });
     });
 
-    // Simple validation for appointment form
-    document
-        .querySelectorAll(
-            '.appointment-form input, .appointment-form select, .appointment-form textarea'
-        )
-        .forEach(field => {
-            field.addEventListener('blur', function () {
-                if (this.hasAttribute('required') && !this.value.trim()) {
-                    this.style.borderColor = '#ef4444'; // red for error
-                } else {
-                    this.style.borderColor = '#e5e7eb';
-                }
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(form));
+        Object.keys(d).forEach(k => { d[k] = String(d[k] || '').trim(); });
+
+        const missing = [];
+        if (!d.full_name) missing.push('your name');
+        if (!d.phone) missing.push('your phone number');
+        if (!d.department) missing.push('what you need');
+        if (!d.preferred_date) missing.push('a preferred day');
+        if (missing.length) {
+            showStatus('Please add ' + missing.join(', ') + '.', 'error');
+            return;
+        }
+
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        showStatus('Sending your request…', 'info');
+
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        try {
+            const res = await fetch(BOOKING_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    full_name: d.full_name, phone: d.phone, email: d.email || null,
+                    department: d.department, preferred_date: d.preferred_date,
+                    preferred_time: d.preferred_time || null, note: d.note || null,
+                    website: d.website || null
+                }),
+                signal: ctrl.signal
             });
-        });
-}
-
-// ===== Header Scroll Effect =====
-const header = document.querySelector('.header');
-
-if (header) {
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-            header.style.background = 'rgba(255, 255, 255, 0.95)';
-            header.style.backdropFilter = 'blur(10px)';
-            header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.08)';
-        } else {
-            header.style.background = 'var(--white)';
-            header.style.backdropFilter = 'none';
-            header.style.boxShadow = 'var(--shadow)';
+            clearTimeout(timer);
+            if (res.ok) {
+                const first = d.full_name.split(' ')[0];
+                showStatus('Thank you, ' + esc(first) + '. We have your request and our front desk will call or WhatsApp you on ' +
+                    esc(d.phone) + ' to confirm the time.', 'success');
+                form.reset();
+                if (dateInput) dateInput.min = todayLocal();
+            } else if (res.status === 400 || res.status === 422 || res.status === 429) {
+                let msg = 'Please check the form and try again.';
+                try { const j = await res.json(); if (typeof j.detail === 'string') msg = j.detail; } catch (err) { /* keep default */ }
+                showStatus(esc(msg), 'error');
+            } else {
+                throw new Error('server ' + res.status);
+            }
+        } catch (err) {
+            clearTimeout(timer);
+            showStatus('We couldn’t reach our booking system just now. You can send the same request on WhatsApp instead: ' +
+                '<a class="wa-inline" href="' + whatsappLink(d) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Send on WhatsApp</a>', 'error');
+        } finally {
+            btn.disabled = false;
         }
     });
 }
 
-// ===== Animate cards on scroll =====
-const cards = document.querySelectorAll('.service-card, .doctor-card');
-
-if ('IntersectionObserver' in window && cards.length > 0) {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    cards.forEach(card => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(card);
-    });
-} else {
-    // Fallback: ensure cards are visible if IntersectionObserver is not supported
-    cards.forEach(card => {
-        card.style.opacity = '1';
-        card.style.transform = 'none';
+// ===== Header shadow on scroll =====
+const header = document.querySelector('.header');
+if (header) {
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 100);
     });
 }
 
-// ===== Page Load Fade-in =====
-const prefersReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-).matches;
-
-if (!prefersReducedMotion) {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-
-    window.addEventListener('load', () => {
-        document.body.style.opacity = '1';
-    });
+// ===== Cards fade up as they come into view =====
+const cards = document.querySelectorAll('.service-card, .doctor-card');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && cards.length && !reduceMotion) {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    cards.forEach(card => { card.classList.add('reveal'); observer.observe(card); });
 }
