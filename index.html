@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Raymine Hospital – Children & Family Healthcare in Port Harcourt</title>
+    <title>Raymine Hospital | Children and Family Healthcare in Rumuodomaya, Port Harcourt</title>
 
-    <meta name="description" content="Raymine Hospital is a child-focused, family-friendly hospital in Port Harcourt, Nigeria, providing primary and secondary healthcare with a strong focus on pediatrics." />
-    <meta name="keywords" content="Raymine Hospital, pediatric hospital Port Harcourt, family medicine, children health, emergency care, laboratory services, pharmacy" />
+    <meta name="description" content="Raymine Hospital in Rumuodomaya, Port Harcourt: emergency care 24 hours a day, children's health, family medicine, antenatal care, ultrasound scans, laboratory, pharmacy and ward admissions. Book online or call 0707 552 9758." />
 
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" href="favicon.png" />
 </head>
 <body>
     <!-- Header -->
@@ -19,12 +18,13 @@
         <nav class="navbar" aria-label="Main navigation">
             <div class="nav-container">
                 <a href="#home" class="nav-logo" aria-label="Raymine Hospital home">
-    <img src="logo pair36.png" alt="Raymine Hospital Logo" class="logo-img">
-</a>
+                    <img src="logo.png" alt="Raymine Hospital logo" class="logo-img" width="114" height="120">
+                </a>
                 <ul class="nav-menu">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#doctors">Our Team</a></li>
+                    <li><a href="#appointment">Book</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -40,92 +40,97 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
+            <p class="hero-tagline">Compassionate Care, Trusted Health.</p>
             <h1>Raymine Hospital</h1>
             <p class="hero-subtitle">
-                A child-focused, family-friendly hospital in Port Harcourt, providing compassionate care powered by modern medicine and smart technology.
+                Healthcare for children and the whole family in Rumuodomaya, Port Harcourt. Our lab, pharmacy, ultrasound and ward are all under one roof, and emergency care is open 24 hours a day.
             </p>
             <div class="hero-buttons">
                 <button class="btn-primary" type="button" onclick="scrollToSection('appointment')">
                     <i class="fas fa-calendar-check"></i>
                     Book Appointment
                 </button>
-                <button class="btn-secondary" type="button" onclick="scrollToSection('services')">
-                    <i class="fas fa-stethoscope"></i>
-                    Our Services
-                </button>
+                <a class="btn-secondary" href="tel:+2347075529758">
+                    <i class="fas fa-phone"></i>
+                    0707 552 9758
+                </a>
             </div>
         </div>
-        <div class="hero-image">
-  <div class="hero-gallery">
-    <img src="Raymine Exterior view.jpeg" alt="Raymine Hospital exterior" />
-    <img src="Raymine reception.jpeg" alt="Raymine Hospital interior" />
-  </div>
-</div>
+        <div class="hero-card" aria-label="Visit Raymine Hospital">
+            <h2>Visit us</h2>
+            <div class="hc-row"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Plot 3 Chimchu Court, beside Habitat Xclusive Inn, opposite Rivers State Fire Service, Rumuodomaya, Port Harcourt</span></div>
+            <div class="hc-row"><i class="fas fa-clock" aria-hidden="true"></i><span>Emergency care 24 hours, every day<br>Clinic Monday to Saturday, 8am to 8pm</span></div>
+            <div class="hc-row"><i class="fas fa-phone" aria-hidden="true"></i><span><a href="tel:+2347075529758">0707 552 9758</a> (front desk)</span></div>
+            <div class="hc-btns">
+                <a class="hc-btn hc-wa" href="https://wa.me/2347075529758?text=Hello%20Raymine%20Hospital" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+                <a class="hc-btn" href="#contact"><i class="fas fa-route" aria-hidden="true"></i> Directions</a>
+            </div>
+        </div>
     </section>
 
     <!-- Emergency Banner -->
     <section class="emergency-banner">
         <div class="container">
             <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
-            <span>Emergency? Call our 24/7 line: <strong>+234 (0) 703 080 8872</strong></span>
-            <span class="emergency-subtext">Pediatric and adult emergency care available 24/7.</span>
+            <span>Emergency? Call <a href="tel:+2347075529758"><strong>0707 552 9758</strong></a> or come straight in.</span>
+            <span class="emergency-subtext">We see children and adults 24 hours a day, every day.</span>
         </div>
     </section>
 
     <!-- Services Section -->
     <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title">Our Core Services</h2>
+            <h2 class="section-title">What we do</h2>
             <p class="section-intro">
-                We provide a full range of child and family healthcare services, from routine check-ups to emergency care.
+                Most of what your family needs is here in one place, from a child's fever to antenatal care, tests and a hospital bed if you need one.
             </p>
             <div class="services-grid">
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-heartbeat" aria-hidden="true"></i>
-                    </div>
-                    <h3>Emergency & Acute Care</h3>
-                    <p>Prompt, reliable emergency care for children and adults, with a focus on stabilizing and supporting families in crisis.</p>
+                    <div class="service-icon"><i class="fas fa-heartbeat" aria-hidden="true"></i></div>
+                    <h3>Emergency care</h3>
+                    <p>Open 24 hours for children and adults. Come straight in, or call the front desk on your way.</p>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-user-md" aria-hidden="true"></i>
-                    </div>
-                    <h3>Family Medicine</h3>
-                    <p>Comprehensive primary care for every member of the family, from routine reviews to chronic disease management.</p>
+                    <div class="service-icon"><i class="fas fa-baby" aria-hidden="true"></i></div>
+                    <h3>Children's health</h3>
+                    <p>Care for babies, children and teenagers, from fevers and coughs to growth and development checks.</p>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-baby" aria-hidden="true"></i>
-                    </div>
-                    <h3>Pediatrics</h3>
-                    <p>Dedicated pediatric care from birth through adolescence in a warm, child-friendly environment that puts parents at ease.</p>
+                    <div class="service-icon"><i class="fas fa-user-md" aria-hidden="true"></i></div>
+                    <h3>Family medicine</h3>
+                    <p>Check-ups, everyday illnesses and long-term conditions like high blood pressure and diabetes, for every age.</p>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-microscope" aria-hidden="true"></i>
-                    </div>
-                    <h3>Laboratory Services</h3>
-                    <p>Reliable diagnostic support with a range of routine and specialized tests to guide accurate treatment decisions.</p>
+                    <div class="service-icon"><i class="fas fa-person-pregnant" aria-hidden="true"></i></div>
+                    <h3>Antenatal care</h3>
+                    <p>Regular checks through your pregnancy, with your scans and test results kept together in one record.</p>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-x-ray" aria-hidden="true"></i>
-                    </div>
-                    <h3>Radiology & Imaging</h3>
-                    <p>Modern imaging services to support safe, timely diagnoses for both children and adults.</p>
+                    <div class="service-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></div>
+                    <h3>Ultrasound scans</h3>
+                    <p>Pregnancy, abdominal and other scans done here, with a written report that goes straight to your doctor.</p>
                 </article>
 
                 <article class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-pills" aria-hidden="true"></i>
-                    </div>
-                    <h3>In-House Pharmacy</h3>
-                    <p>Well-stocked pharmacy with quality medications and professional counseling so families leave with everything they need.</p>
+                    <div class="service-icon"><i class="fas fa-microscope" aria-hidden="true"></i></div>
+                    <h3>Laboratory</h3>
+                    <p>Blood, urine and other tests in our own lab, so you don't have to go elsewhere for them.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-pills" aria-hidden="true"></i></div>
+                    <h3>Pharmacy</h3>
+                    <p>Collect your medicines before you leave, with clear instructions on how to take them.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i class="fas fa-bed" aria-hidden="true"></i></div>
+                    <h3>Admissions</h3>
+                    <p>Ward beds for patients who need to stay, with nurses on duty and doctors' rounds every day.</p>
                 </article>
             </div>
         </div>
@@ -134,36 +139,23 @@
     <!-- Doctors Section -->
     <section id="doctors" class="doctors">
         <div class="container">
-            <h2 class="section-title">Our Medical Team</h2>
+            <h2 class="section-title">Our team</h2>
             <p class="section-intro">
-                Behind every healthy child and family is a coordinated team. At Raymine Hospital, doctors, nurses, pharmacists and support staff work together for you.
+                Doctors, nurses, lab scientists, pharmacists and support staff, working from the same records so nothing about your care gets lost between them.
             </p>
             <div class="doctors-grid">
                 <article class="doctor-card">
-                    <img
-                        src="Henry2.jpg"
-                        alt="Dr. Henry Mimeyeraye" />
+                    <img src="Henry2.jpg" alt="Dr. Henry Mimeyeraye" />
                     <h3>Dr. Henry Mimeyeraye</h3>
-                    <p class="doctor-role">Medical Director & Family Physician</p>
-                    <span class="doctor-meta">Leading a child-focused, family-centered approach to care.</span>
+                    <p class="doctor-role">Medical Director &amp; Family Physician</p>
+                    <span class="doctor-meta">Founded Raymine in 2022 with children and families at the centre of it.</span>
                 </article>
 
                 <article class="doctor-card">
-                    <img
-                        src="zite.jpeg"
-                        alt="children health care at Raymine Hospital" />
-                    <h3>Dr Zite Zorte</h3>
+                    <img src="zite.jpeg" alt="Dr. Zite Zorte" />
+                    <h3>Dr. Zite Zorte</h3>
                     <p class="doctor-role">Chief Medical Officer</p>
-                    <span class="doctor-meta">Focused on growth, development and preventive child health.</span>
-                </article>
-
-                <article class="doctor-card">
-                    <img
-                        src="emergency.jpeg"
-                        alt="Emergency and acute care team at Raymine Hospital" />
-                    <h3>Emergency & Acute Care Team</h3>
-                    <p class="doctor-role">24/7 Emergency Support</p>
-                    <span class="doctor-meta">Ready to respond quickly when your family needs urgent care.</span>
+                    <span class="doctor-meta">Leads day-to-day clinical care, with a special interest in child growth and prevention.</span>
                 </article>
             </div>
         </div>
@@ -172,37 +164,45 @@
     <!-- Appointment Section -->
     <section id="appointment" class="appointment">
         <div class="container">
-            <h2 class="section-title">Book an Appointment</h2>
+            <h2 class="section-title">Book an appointment</h2>
             <p class="section-intro">
-                Share a few details and our team will confirm your appointment via call or WhatsApp.
+                Tell us when you'd like to come and our front desk will call or WhatsApp you to confirm. For an emergency, don't wait for a reply: call 0707 552 9758 or come straight in.
             </p>
-            <form class="appointment-form">
+            <form class="appointment-form" novalidate>
                 <div class="form-group">
-                    <input type="text" name="fullName" placeholder="Full Name" autocomplete="name" required />
-                    <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required />
+                    <input type="text" name="full_name" placeholder="Full name" autocomplete="name" maxlength="120" required />
+                    <input type="tel" name="phone" placeholder="Phone number (WhatsApp if possible)" autocomplete="tel" maxlength="20" required />
                 </div>
                 <div class="form-group">
-                    <input type="email" name="email" placeholder="Email Address" autocomplete="email" required />
+                    <input type="email" name="email" placeholder="Email (optional)" autocomplete="email" maxlength="120" />
                     <select name="department" required>
-                        <option value="">Select Department</option>
-                        <option value="family-medicine">Family Medicine</option>
-                        <option value="pediatrics">Pediatrics</option>
-                        <option value="emergency">Emergency</option>
-                        <option value="obstetrics">Obstetrics & Antenatal</option>
-                        <option value="others">Others</option>
+                        <option value="">What do you need?</option>
+                        <option value="family-medicine">Family medicine / general check</option>
+                        <option value="pediatrics">Child health</option>
+                        <option value="obstetrics">Antenatal care</option>
+                        <option value="scan">Ultrasound scan</option>
+                        <option value="others">Something else</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <input type="date" name="date" required />
-                    <input type="time" name="time" required />
+                    <label class="field-label">Preferred day
+                        <input type="date" name="preferred_date" required />
+                    </label>
+                    <label class="field-label">Preferred time (optional)
+                        <input type="time" name="preferred_time" />
+                    </label>
                 </div>
                 <div class="form-group">
-                    <textarea name="symptoms" placeholder="Brief description of your symptoms or concern" rows="4"></textarea>
+                    <textarea name="note" placeholder="Reason for the visit (optional, a few words is enough)" rows="3" maxlength="300"></textarea>
+                </div>
+                <div class="hp-field" aria-hidden="true">
+                    <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
                 </div>
                 <button type="submit" class="btn-primary">
                     <i class="fas fa-calendar-check"></i>
-                    Book Appointment
+                    Send booking request
                 </button>
+                <div class="form-status" role="status" aria-live="polite"></div>
             </form>
         </div>
     </section>
@@ -211,35 +211,28 @@
     <section id="about" class="about">
         <div class="container">
             <h2 class="section-title">About Raymine Hospital</h2>
-            <div class="about-content">
+            <div class="about-content about-solo">
                 <div class="about-text">
                     <p>
-                        Raymine Hospital is a growing child-focused, family-friendly hospital in Port Harcourt, Rivers State.
-                        Founded in 2022, we provide both primary and secondary healthcare, with a strong emphasis on pediatrics and family medicine.
+                        Raymine Hospital opened in 2022 in Rumuodomaya, Port Harcourt. We started with children and their families in mind, and that is still at the heart of what we do, but today we see patients of every age.
                     </p>
                     <p>
-                        Our mission is simple: to help children reach their full potential and to support the families who care for them.
-                        We combine compassionate bedside care with modern diagnostics and are steadily integrating smart, AI-assisted tools to support clinical decision-making.
+                        Every patient's history, test results and scans are kept on our own electronic records system, so whichever doctor sees you has the full picture. Specialists from teaching hospitals also see patients here, and if you can't come in, you can see one of our doctors by video call.
                     </p>
                     <div class="about-stats">
                         <div class="stat">
                             <h3>2022</h3>
-                            <p>Year Established</p>
+                            <p>Year we opened</p>
                         </div>
                         <div class="stat">
-                            <h3>Child-Focused</h3>
-                            <p>Pediatrics at the Core</p>
+                            <h3>24/7</h3>
+                            <p>Emergency care</p>
                         </div>
                         <div class="stat">
-                            <h3>Family-Centered</h3>
-                            <p>Care for the Whole Family</p>
+                            <h3>8am to 8pm</h3>
+                            <p>Clinic, Monday to Saturday</p>
                         </div>
                     </div>
-                </div>
-                <div class="about-image">
-                    <img
-                        src="Raymine Exterior view.jpeg"
-                        alt="Exterior and interior view of a modern hospital environment" />
                 </div>
             </div>
         </div>
@@ -248,21 +241,28 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">Contact Us</h2>
+            <h2 class="section-title">Find us</h2>
             <div class="contact-content">
                 <div class="contact-info">
                     <div class="contact-item">
                         <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <div>
                             <h3>Address</h3>
-                            <p>Port Harcourt, Rivers State<br>Nigeria</p>
+                            <p>Plot 3 Chimchu Court, beside Habitat Xclusive Inn,<br>opposite Rivers State Fire Service, Rumuodomaya,<br>Port Harcourt, Rivers State</p>
                         </div>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-phone" aria-hidden="true"></i>
                         <div>
-                            <h3>Phone</h3>
-                            <p><a href="tel:+2340000000000">+234 (0) 703 080 8872</a></p>
+                            <h3>Front desk</h3>
+                            <p><a href="tel:+2347075529758">0707 552 9758</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/2347075529758" target="_blank" rel="noopener">Chat with the front desk</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -276,19 +276,18 @@
                         <i class="fas fa-clock" aria-hidden="true"></i>
                         <div>
                             <h3>Hours</h3>
-                            <p>24/7 Emergency Services<br>Mon–Sat: 8:00 AM – 8:00 PM</p>
+                            <p>Emergency care: 24 hours, every day<br>Clinic: Monday to Saturday, 8am to 8pm</p>
                         </div>
                     </div>
                 </div>
                 <div class="map-container">
-                    <!-- Replace src below with your exact location embed when ready -->
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15901.5526153192!2d6.989865723719924!3d4.874473601878847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1069d19d71c1bcf5%3A0x29fec8d309d0562a!2sRaymine%20Hospital%20Limited!5e0!3m2!1sen!2sng!4v1765461679300!5m2!1sen!2sng" 
-                    width="600" 
-                    height="450" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
+                    <iframe title="Map showing Raymine Hospital" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15901.5526153192!2d6.989865723719924!3d4.874473601878847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1069d19d71c1bcf5%3A0x29fec8d309d0562a!2sRaymine%20Hospital%20Limited!5e0!3m2!1sen!2sng!4v1765461679300!5m2!1sen!2sng"
+                        width="600"
+                        height="450"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                 </div>
             </div>
@@ -301,56 +300,37 @@
             <div class="footer-content">
                 <section class="footer-section">
                     <h3>Raymine Hospital</h3>
-                    <p>
-                        A child-focused, family-friendly hospital in Port Harcourt,
-                        helping children reach their full potential while caring for the entire family.
-                    </p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Raymine Hospital on Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="#" aria-label="Raymine Hospital on X (Twitter)"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="Raymine Hospital on LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" aria-label="Raymine Hospital on Instagram"><i class="fab fa-instagram"></i></a>
-                    </div>
+                    <p>Compassionate Care, Trusted Health.</p>
+                    <p>Children's and family healthcare in Rumuodomaya, Port Harcourt, since 2022.</p>
                 </section>
 
                 <section class="footer-section">
-                    <h3>Quick Links</h3>
+                    <h3>Quick links</h3>
                     <ul>
                         <li><a href="#services">Services</a></li>
-                        <li><a href="#doctors">Our Team</a></li>
-                        <li><a href="#appointment">Book Appointment</a></li>
-                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#doctors">Our team</a></li>
+                        <li><a href="#appointment">Book an appointment</a></li>
+                        <li><a href="#contact">Find us</a></li>
                     </ul>
                 </section>
 
                 <section class="footer-section">
-                    <h3>Key Services</h3>
-                    <ul>
-                        <li>Pediatrics & Child Health</li>
-                        <li>Family Medicine</li>
-                        <li>Emergency Care</li>
-                        <li>Laboratory & Pharmacy</li>
-                    </ul>
-                </section>
-
-                <section class="footer-section">
-                    <h3>Contact Info</h3>
-                    <p>Port Harcourt, Rivers State, Nigeria</p>
-                    <p><a href="tel:+2340000000000">+234 (0) 703 080 8872</a></p>
+                    <h3>Contact</h3>
+                    <p>Plot 3 Chimchu Court, Rumuodomaya, Port Harcourt</p>
+                    <p><a href="tel:+2347075529758">0707 552 9758</a></p>
                     <p><a href="mailto:info@rayminehealth.com">info@rayminehealth.com</a></p>
                 </section>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Raymine Hospital. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p>&copy; <span class="year">2026</span> Raymine Hospital Limited</p>
             </div>
         </div>
     </footer>
 
+    <a class="wa-float" href="https://wa.me/2347075529758?text=Hello%20Raymine%20Hospital" target="_blank" rel="noopener" aria-label="Chat with Raymine Hospital on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
     <script src="script.js"></script>
 </body>
-
 </html>
-
-
-
-
