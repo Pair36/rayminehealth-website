@@ -774,3 +774,6 @@ body {
 .pc-table th, .pc-table td { text-align: left; vertical-align: top; padding: .75rem .8rem; border-bottom: 1px solid #d5dee5; }
 .pc-table thead th { background: var(--text-dark); color: var(--white); }
 .pc-table tbody th { width: 34%; font-weight: 600; color: var(--primary-color); }
+.parents h3 { font-size: 1.1rem; margin: 1.1rem 0 .5rem; }
+.parents h2 + h3 { margin-top: .4rem; }
+.pc-box ul + p { margin-top: .4rem; }
