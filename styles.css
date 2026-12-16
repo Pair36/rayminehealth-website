@@ -759,3 +759,9 @@ body {
 .pc-faq summary { cursor: pointer; padding: 1rem 1.1rem; font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
 .pc-faq details[open] summary { color: var(--primary-color); }
 .pc-faq details p { padding: 0 1.1rem 1.1rem; line-height: 1.6; font-size: 1.05rem; }
+.pc-label a { color: inherit; }
+.parents p { line-height: 1.6; }
+.parents-wrap > p:not([class]), .pc-now p { font-size: 1.05rem; }
+.pc-more { margin-top: 2.2rem; }
+.pc-card { display: block; border: 2px solid var(--primary-color); border-radius: 12px; padding: 1rem 1.1rem; color: var(--text-dark); text-decoration: none; }
+.pc-card strong { display: block; color: var(--primary-color); font-size: 1.1rem; margin-bottom: .2rem; }
