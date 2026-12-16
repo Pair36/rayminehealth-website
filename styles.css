@@ -733,3 +733,24 @@ body {
     .wa-float { display: none; }
     body { padding-bottom: 66px; }
 }
+
+/* Parents' corner */
+.card-link { display: inline-block; margin-top: .8rem; color: var(--primary-color); font-weight: 600; font-size: .95rem; }
+.parents { padding: 130px 20px 60px; color: var(--text-dark); }
+.parents-wrap { max-width: 720px; margin: 0 auto; }
+.parents h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.15; margin-bottom: .8rem; }
+.parents h2 { font-size: 1.35rem; margin: 2rem 0 .7rem; }
+.parents ul { padding-left: 1.3rem; }
+.parents li { margin-bottom: .55rem; line-height: 1.55; font-size: 1.05rem; }
+.pc-label { color: var(--primary-color); font-weight: 600; margin-bottom: .3rem; }
+.pc-lead { font-size: 1.15rem; line-height: 1.6; }
+.pc-solid { background: var(--primary-color); color: var(--white); }
+.pc-box { border-radius: 14px; padding: 1.3rem 1.4rem; margin-top: 1.6rem; }
+.parents .pc-box h2 { margin-top: 0; }
+.pc-now { background: #fef2f2; border-left: 6px solid #b91c1c; }
+.pc-now h2 { color: #991b1b; }
+.pc-baby { background: #fff7e6; border-left: 6px solid var(--accent-color); }
+.pc-baby p { font-size: 1.05rem; line-height: 1.6; }
+.parents-wrap > .pc-lead:nth-last-child(2) { margin-top: 2rem; font-weight: 600; }
+.pc-note { margin-top: 1rem; color: var(--text-light); }
+@media (min-width: 769px) and (max-width: 1000px) { .nav-menu { gap: 1.15rem; } }
