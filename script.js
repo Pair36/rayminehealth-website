@@ -144,3 +144,38 @@ if ('IntersectionObserver' in window && cards.length && !reduceMotion) {
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
     cards.forEach(card => { card.classList.add('reveal'); observer.observe(card); });
 }
+
+
+/* Anonymous visit counts (GoatCounter): button taps, and pages read to the end. No names or numbers are sent. */
+(function () {
+    function send(name) {
+        if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: name, title: name, event: true });
+        }
+    }
+    var page = location.pathname.replace(/index\.html$/, '').replace(/^\/|\/$/g, '') || 'home';
+
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var h = a.getAttribute('href');
+        var what = h.indexOf('tel:') === 0 ? 'call'
+            : h.indexOf('https://wa.me/?') === 0 ? 'share'
+            : h.indexOf('https://wa.me/') === 0 ? 'whatsapp'
+            : h.indexOf('google.com/maps') > -1 ? 'directions'
+            : /#appointment$/.test(h) ? 'book' : '';
+        if (what) send(what + ': ' + page);
+    });
+
+    /* "read" = the end of a parents' page was reached, with at least 30 seconds on screen */
+    var end = document.querySelector('.parents .pc-by');
+    if (!end || !('IntersectionObserver' in window)) return;
+    var seconds = 0, reached = false;
+    var timer = setInterval(function () {
+        if (document.visibilityState === 'visible') seconds++;
+        if (reached && seconds >= 30) { clearInterval(timer); send('read: ' + page); }
+    }, 1000);
+    new IntersectionObserver(function (items, ob) {
+        if (items.some(function (i) { return i.isIntersecting; })) { reached = true; ob.disconnect(); }
+    }).observe(end);
+})();
