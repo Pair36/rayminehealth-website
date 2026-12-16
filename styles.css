@@ -718,3 +718,5 @@ body {
 .logo-img { height: 46px; }
 .logo-name { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 1.2rem; letter-spacing: .06em; line-height: 1.1; color: var(--text-dark); white-space: nowrap; }
 @media (max-width: 1100px) { .logo-name { font-size: 1rem; } .logo-name span { display: block; } }
+/* Phones: the hero stacks, so its text must not keep the 520px laptop width as a height */
+@media (max-width: 768px) { .hero-content { flex: 0 0 auto; min-width: 0; } }
