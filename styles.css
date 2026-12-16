@@ -694,7 +694,7 @@ body {
 .contact-item .fa-whatsapp { color: #25d366; }
 .footer-bottom p { opacity: .85; }
 @media (max-width: 768px) { .hero { gap: 1.5rem; min-height: auto; } .wa-float { width: 52px; height: 52px; font-size: 28px; } }
-.doctors-grid { max-width: 760px; margin: 0 auto; }
+.doctors-grid { max-width: 380px; margin: 0 auto; }
 .doctor-card img { object-position: center 20%; }
 
 /* Hero info card (replaces the enhanced building images until real photos are ready) */
