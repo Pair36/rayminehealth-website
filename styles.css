@@ -770,3 +770,7 @@ body {
 .pc-by a { color: var(--primary-color); font-weight: 600; white-space: nowrap; }
 .parents-wrap > p:not([class]) + ul { margin-top: .6rem; }
 .pc-box p + ul { margin-top: .6rem; }
+.pc-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.5; }
+.pc-table th, .pc-table td { text-align: left; vertical-align: top; padding: .75rem .8rem; border-bottom: 1px solid #d5dee5; }
+.pc-table thead th { background: var(--text-dark); color: var(--white); }
+.pc-table tbody th { width: 34%; font-weight: 600; color: var(--primary-color); }
