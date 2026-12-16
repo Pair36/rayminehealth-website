@@ -765,3 +765,6 @@ body {
 .pc-more { margin-top: 2.2rem; }
 .pc-card { display: block; border: 2px solid var(--primary-color); border-radius: 12px; padding: 1rem 1.1rem; color: var(--text-dark); text-decoration: none; }
 .pc-card strong { display: block; color: var(--primary-color); font-size: 1.1rem; margin-bottom: .2rem; }
+.pc-card + .pc-card { margin-top: .7rem; }
+.pc-by { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid #d5dee5; }
+.pc-by a { color: var(--primary-color); font-weight: 600; white-space: nowrap; }
