@@ -769,3 +769,4 @@ body {
 .pc-by { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid #d5dee5; }
 .pc-by a { color: var(--primary-color); font-weight: 600; white-space: nowrap; }
 .parents-wrap > p:not([class]) + ul { margin-top: .6rem; }
+.pc-box p + ul { margin-top: .6rem; }
