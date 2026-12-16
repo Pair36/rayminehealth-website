@@ -777,3 +777,6 @@ body {
 .parents h3 { font-size: 1.1rem; margin: 1.1rem 0 .5rem; }
 .parents h2 + h3 { margin-top: .4rem; }
 .pc-box ul + p { margin-top: .4rem; }
+.pc-ref { margin: .7rem 0; padding: .8rem 1rem; background: var(--white); border-radius: 10px; }
+.pc-ref a { color: var(--primary-color); font-weight: 600; }
+.pc-ref + p { margin-top: 0; }
